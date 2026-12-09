@@ -64,7 +64,7 @@ body {
   mix-blend-mode: screen;
 }
 
-/* Poetic flanking quotes — stay visible softly even after HUD fades idle */
+/* Left stacked poetic quote + right karaoke lyrics — remain visible softly when HUD dims */
 .side-quotes {
   position: fixed;
   inset: 0;
@@ -74,36 +74,16 @@ body {
 
 .side-quote {
   position: absolute;
-  max-width: min(28vw, 340px);
+  left: clamp(28px, 6.8vw, 128px);
+  top: 47%;
+  max-width: min(28vw, 350px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  text-wrap: balance;
-  opacity: 0;
-  filter: blur(4px);
-  transform: translate3d(0, 14px, 0);
-  will-change: opacity, transform, filter;
-  transition: opacity 2.2s ease, transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), filter 2.2s ease;
-}
-
-.side-quote.is-visible {
-  opacity: 1;
-  filter: blur(0);
-  transform: translate3d(0, 0, 0);
-}
-
-.quote-left {
-  left: clamp(28px, 7.5vw, 136px);
-  top: 44%;
   align-items: flex-start;
   text-align: left;
-}
-
-.quote-right {
-  right: clamp(28px, 7.5vw, 136px);
-  top: 53%;
-  align-items: flex-end;
-  text-align: right;
+  gap: 10px;
+  text-wrap: balance;
+  transform: translate3d(0, -50%, 0);
 }
 
 .quote-rule {
@@ -112,6 +92,12 @@ body {
   width: 28px;
   height: 1px;
   background: rgba(240, 240, 236, 0.32);
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.side-quote.is-started .quote-rule {
+  opacity: 1;
 }
 
 .quote-rule::after {
@@ -120,36 +106,137 @@ body {
   top: -1px;
   width: 3px;
   height: 3px;
-  background: rgba(244, 244, 240, 0.85);
+  background: var(--accent, #f0283a);
 }
 
 .quote-left .quote-rule::after {
   right: -6px;
 }
 
-.quote-right .quote-rule::after {
-  left: -6px;
-}
-
 .quote-text {
   font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(15px, 1.48vw, 22px);
-  line-height: 1.55;
-  letter-spacing: 0.055em;
-  color: rgba(242, 242, 238, 0.78);
-  text-shadow: 0 0 22px rgba(255, 255, 250, 0.18), 0 2px 12px rgba(0, 0, 0, 0.92);
+  font-size: clamp(15px, 1.46vw, 22px);
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  color: rgba(242, 242, 238, 0.72);
+  text-shadow: 0 0 22px rgba(255, 255, 250, 0.16), 0 2px 12px rgba(0, 0, 0, 0.92);
+}
+
+.quote-line {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 13px, 0);
+  will-change: opacity, transform, filter;
+  transition: opacity 2.1s ease, transform 2.3s cubic-bezier(0.22, 1, 0.36, 1), filter 2.1s ease;
+}
+
+.quote-line.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+
+.quote-line-reply {
+  color: rgba(250, 250, 246, 0.9);
+}
+
+.side-quote.is-started {
   animation: quoteFloat 6.8s ease-in-out infinite;
 }
 
-.quote-right .quote-text {
-  animation-delay: -3.2s;
+@keyframes quoteFloat {
+  0%, 100% { transform: translate3d(0, -50%, 0); }
+  50% { transform: translate3d(0, calc(-50% - 4px), 0); }
 }
 
-@keyframes quoteFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+/* Right-side monochrome karaoke lyric panel */
+.lyric-panel {
+  position: absolute;
+  right: clamp(28px, 6.8vw, 128px);
+  top: 47%;
+  width: min(29vw, 370px);
+  transform: translate3d(0, -50%, 0);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 14px;
+}
+
+.lyric-rule::after {
+  left: -6px;
+}
+
+.lyric-panel.has-lyric .lyric-rule {
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+.lyric-stage {
+  position: relative;
+  width: 100%;
+  min-height: 76px;
+}
+
+.lyric-line {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+  font-style: italic;
+  font-size: clamp(16px, 1.56vw, 23px);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 12px, 0);
+  will-change: opacity, transform, filter;
+  transition: opacity 0.38s ease, transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
+}
+
+.lyric-line.is-active {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+
+.lyric-line.is-leaving {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translate3d(0, -12px, 0);
+  transition: opacity 0.42s ease, transform 0.46s ease, filter 0.42s ease;
+}
+
+.lyric-word {
+  --p: 0%;
+  display: inline-block;
+  padding: 0 0.08em;
+  margin-right: 0.2em;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 252, 0.98) 0%,
+    rgba(255, 255, 252, 0.98) var(--p),
+    rgba(240, 240, 236, 0.24) calc(var(--p) + 18%),
+    rgba(240, 240, 236, 0.24) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 250, 0));
+  transition: filter 0.2s ease;
+}
+
+.lyric-word:last-child {
+  margin-right: 0;
+}
+
+.lyric-word.is-lit {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 250, 0.32));
 }
 
 /* Drag & drop hint for songs or images */
@@ -345,8 +432,8 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #f4f4f0;
-  box-shadow: 0 0 6px rgba(244, 244, 240, 0.7);
+  background: #f0283a;
+  box-shadow: 0 0 6px rgba(240, 40, 58, 0.8);
 }
 
 #playPauseBtn .icon-play,
@@ -411,19 +498,23 @@ body {
 @media (max-width: 920px) {
   .side-quotes {
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
     align-items: center;
-    gap: 4px;
-    padding: 0 20px calc(68px + env(safe-area-inset-bottom));
+    gap: 12px;
+    padding: 0 22px calc(68px + env(safe-area-inset-bottom));
   }
 
-  .side-quote {
+  .side-quote,
+  .lyric-panel {
     position: static;
-    max-width: 90vw;
+    width: 100%;
+    max-width: 92vw;
+    transform: none !important;
     align-items: center;
     text-align: center;
-    gap: 6px;
+    gap: 3px;
+    animation: none !important;
   }
 
   .quote-rule {
@@ -431,9 +522,23 @@ body {
   }
 
   .quote-text {
-    font-size: clamp(13px, 3.6vw, 16px);
-    line-height: 1.38;
-    animation: none;
+    font-size: clamp(11.5px, 3.1vw, 13.5px);
+    line-height: 1.35;
+  }
+
+  .quote-line.is-visible {
+    opacity: 0.72;
+  }
+
+  .lyric-stage {
+    min-height: 48px;
+  }
+
+  .lyric-line {
+    font-size: clamp(14.5px, 4vw, 18px);
+    left: 0;
+    right: 0;
+    text-align: center;
   }
 }
 

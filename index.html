@@ -11,16 +11,18 @@
     <canvas class="scene-canvas glow-canvas" id="glowCanvas" aria-hidden="true"></canvas>
     <canvas class="scene-canvas main-canvas" id="mainCanvas"></canvas>
 
-    <!-- Poetic side quotes timed to emerge with the rising pixel hands -->
-    <aside class="side-quotes" aria-label="Pesan">
-      <blockquote class="side-quote quote-left" id="quoteLeft">
+    <!-- Left: stacked poetic quote | Right: real-time karaoke subtitle synced to music.mp3 -->
+    <aside class="side-quotes" aria-label="Pesan dan lirik lagu">
+      <blockquote class="side-quote quote-left" id="quoteBlock">
         <span class="quote-rule" aria-hidden="true"></span>
-        <p class="quote-text">i cant raise your love</p>
+        <p class="quote-text quote-line" id="quoteLine1">i cant raise your love</p>
+        <p class="quote-text quote-line quote-line-reply" id="quoteLine2">but, i never give up to love u</p>
       </blockquote>
-      <blockquote class="side-quote quote-right" id="quoteRight">
-        <span class="quote-rule" aria-hidden="true"></span>
-        <p class="quote-text">but, i never give up to love u</p>
-      </blockquote>
+
+      <div class="lyric-panel" id="lyricPanel" aria-live="off" aria-label="Lirik lagu">
+        <span class="quote-rule lyric-rule" aria-hidden="true"></span>
+        <div class="lyric-stage" id="lyricStage"></div>
+      </div>
     </aside>
 
     <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
@@ -65,7 +67,7 @@
       <button type="button" class="dock-btn mono-num" id="speedBtn" title="Ubah kecepatan">1.0×</button>
       <button type="button" class="dock-btn tint-btn" id="tintBtn" title="Ubah nuansa warna bunga">
         <span class="tint-dot" id="tintDot" aria-hidden="true"></span>
-        <span id="tintLabel">Mono</span>
+        <span id="tintLabel">Red</span>
       </button>
 
       <span class="dock-sep" aria-hidden="true"></span>

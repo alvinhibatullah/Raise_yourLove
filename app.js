@@ -9,8 +9,17 @@
     [15 / 16, 7 / 16, 13 / 16, 5 / 16],
   ];
 
-  // Subtle monochrome-first palettes (hands stay crisp bone-white, tint affects only the flower)
+  // Monochrome hands with crimson-red flower as default (Mono & Ivory remain selectable)
   const TINTS = [
+    {
+      name: "Red",
+      dot: "#f0283a",
+      hand: [240, 240, 236],
+      flower: [242, 36, 52],
+      stem: [152, 174, 150],
+      core: [255, 142, 148],
+      glow: "rgba(232, 26, 46, 0.74)",
+    },
     {
       name: "Mono",
       dot: "#f4f4f0",
@@ -29,25 +38,105 @@
       core: [255, 248, 224],
       glow: "rgba(255, 226, 160, 0.62)",
     },
-    {
-      name: "Rose",
-      dot: "#f2a9b4",
-      hand: [236, 236, 236],
-      flower: [252, 186, 198],
-      stem: [198, 204, 196],
-      core: [255, 232, 236],
-      glow: "rgba(248, 164, 180, 0.62)",
-    },
   ];
 
   const SPEEDS = [0.65, 1.0, 1.75];
   const LEVEL_BRIGHTNESS = [0, 0.44, 0.74, 0.99];
 
-  // Slow meditative cadence matched gently to the piano intro (~17.5s at 1.0x speed)
-  const BUILD_DURATION = 17.5;
+  // Slow meditative cadence matched to the 0:00-0:15 piano intro (~15s at 1.0x speed)
+  const BUILD_DURATION = 15.0;
   const PIXEL_SETTLE_WINDOW = 0.16;
   const HOLD_BEFORE_LOOP = 6.5;
   const DISSOLVE_DURATION = 3.8;
+
+  // Geser nilai ini (dalam detik) jika lirik terasa sedikit terlalu cepat (+) atau lambat (-)
+  const LYRICS_OFFSET = 0.0;
+
+  // Synced karaoke lyric cues [startSec, endSec, text] matched to default music.mp3
+  const LYRICS = [
+    // Verse 1
+    [15.0, 17.8, "Vertigo in your arms"],
+    [17.9, 21.3, "One second you hate me then it's false alarm"],
+    [21.6, 24.9, "That's just what you always do, every time"],
+    [25.1, 29.0, "Watch me when I break and say it's paradise"],
+
+    [29.3, 32.1, "Set my body aflame"],
+    [32.3, 35.6, "Lock me up and close the door when it rains"],
+    [35.9, 39.2, "Maybe it's my fault I put you up so high"],
+    [39.4, 43.3, "Darling, I think you could make the devil cry"],
+
+    // Pre-Chorus 1
+    [43.8, 46.5, "And I've been waiting for the sunset"],
+    [46.6, 48.6, "Waiting on a sorry"],
+    [48.7, 51.6, "But you're never sorry, are you?"],
+    [51.7, 53.8, "No, you don't even care"],
+    [53.9, 58.6, "How can you stand to watch while I'm"],
+
+    // Chorus 1
+    [58.7, 60.7, "Breaking all my bones"],
+    [60.8, 62.5, "Tryna hold you close"],
+    [62.6, 66.0, "Cut my heart right out my body"],
+    [66.1, 67.9, "Tearing off my skin"],
+    [68.0, 69.8, "Just to let you in"],
+    [69.9, 73.1, "Isn't it a bit unethical?"],
+    [73.2, 75.0, "Got me on my knees"],
+    [75.1, 76.9, "Have you any mercy"],
+    [77.0, 80.2, "Every time you hurt me, baby?"],
+    [80.4, 83.9, "Tell me have I not given you enough?"],
+    [84.0, 88.2, "If you ever loved me, let me go"],
+
+    // Verse 2
+    [90.2, 92.8, "I don't know what it is"],
+    [92.9, 96.3, "Got me wrapped around your cold fingertips"],
+    [96.6, 99.8, "Maybe it's my fault I can't walk away"],
+    [100.1, 104.0, "Maybe I just thought you'd feel a little shame"],
+
+    // Pre-Chorus 2
+    [104.2, 106.8, "Oh I've been waiting for the sunset"],
+    [106.9, 108.9, "Waiting on a sorry"],
+    [109.0, 111.8, "But you're never sorry, are you?"],
+    [111.9, 114.0, "No, you don't even care"],
+    [114.1, 118.8, "How can you stand to watch while I'm"],
+
+    // Chorus 2
+    [118.9, 120.8, "Breaking all my bones"],
+    [120.9, 122.6, "Tryna hold you close"],
+    [122.7, 126.0, "Cut my heart right out my body"],
+    [126.1, 127.9, "Tearing off my skin"],
+    [128.0, 129.8, "Just to let you in"],
+    [129.9, 133.2, "Isn't it a bit unethical?"],
+    [133.3, 135.1, "Got me on my knees"],
+    [135.2, 136.9, "Have you any mercy"],
+    [137.0, 140.3, "Every time you hurt me, baby?"],
+    [140.5, 144.0, "Tell me have I not given you enough?"],
+    [144.1, 148.5, "If you ever loved me, let me go"],
+
+    // Bridge
+    [149.5, 152.6, "Let me go"],
+    [152.8, 155.8, "I'll let you go if"],
+    [156.0, 159.3, "You let me go"],
+    [159.5, 161.4, "Let me go"],
+
+    // Pre-Chorus 3
+    [161.5, 163.9, "And I've been waiting for the sunset"],
+    [164.0, 165.9, "Waiting on a sorry"],
+    [166.0, 168.8, "But you're never sorry, are you?"],
+    [168.9, 170.9, "No, you don't even care"],
+    [171.0, 175.6, "How can you stand to watch while I'm"],
+
+    // Chorus 3
+    [175.7, 177.6, "Breaking all my bones"],
+    [177.7, 179.4, "Tryna hold you close"],
+    [179.5, 182.8, "Cut my heart right out my body"],
+    [182.9, 184.7, "Tearing off my skin"],
+    [184.8, 186.6, "Just to let you in"],
+    [186.7, 190.0, "Isn't it a bit unethical?"],
+    [190.1, 191.9, "Got me on my knees"],
+    [192.0, 193.7, "Have you any mercy"],
+    [193.8, 197.1, "Every time you hurt me, baby?"],
+    [197.3, 200.8, "Tell me have I not given you enough?"],
+    [200.9, 205.8, "If you ever loved me, let me go"],
+  ];
 
   // Melancholic slow D-minor notes for optional built-in ambient music box when no custom song is chosen
   const AMBIENT_MELODY = [
@@ -78,8 +167,17 @@
   const progressFill = document.getElementById("progressFill");
   const progressLabel = document.getElementById("progressLabel");
   const trackStatus = document.getElementById("trackStatus");
-  const quoteLeft = document.getElementById("quoteLeft");
-  const quoteRight = document.getElementById("quoteRight");
+  const quoteBlock = document.getElementById("quoteBlock");
+  const quoteLine1 = document.getElementById("quoteLine1");
+  const quoteLine2 = document.getElementById("quoteLine2");
+  const lyricPanel = document.getElementById("lyricPanel");
+  const lyricStage = document.getElementById("lyricStage");
+
+  const lyricsState = {
+    activeIndex: -1,
+    activeEl: null,
+    words: [],
+  };
 
   // Full-viewport integer pixel buffer (fills entire browser window seamlessly with zero box seam)
   let bufferCanvas = document.createElement("canvas");
@@ -120,6 +218,20 @@
     pollen: [],
     embers: [],
     sparks: [],
+    meteor: {
+      active: false,
+      pointerId: null,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      charge: 0,
+      emitCarry: 0,
+      idleCarry: 0,
+      trail: [],
+    },
+    shockwaves: [],
+    blastFlashes: [],
     audioEnergy: 0,
     lastFrame: performance.now(),
     idleTimer: null,
@@ -426,6 +538,10 @@
       state.embers.push(createEmber(scene, true));
     }
     state.sparks = [];
+    state.shockwaves = [];
+    state.blastFlashes = [];
+    state.meteor.active = false;
+    state.meteor.trail = [];
   }
 
   function createPollen(scene, downward, randomAge) {
@@ -533,11 +649,101 @@
     progressFill.style.width = `${pct}%`;
     progressLabel.textContent = `${pct}%`;
     const isDissolving = state.phase === "dissolve";
-    if (quoteLeft) {
-      quoteLeft.classList.toggle("is-visible", !isDissolving && state.progress >= 0.22);
+    const showFirst = !isDissolving && state.progress >= 0.22;
+    const showSecond = !isDissolving && state.progress >= 0.56;
+    if (quoteBlock) quoteBlock.classList.toggle("is-started", showFirst);
+    if (quoteLine1) quoteLine1.classList.toggle("is-visible", showFirst);
+    if (quoteLine2) quoteLine2.classList.toggle("is-visible", showSecond);
+  }
+
+  function findLyricIndex(timeSec) {
+    for (let i = 0; i < LYRICS.length; i++) {
+      if (timeSec >= LYRICS[i][0] && timeSec < LYRICS[i][1]) return i;
     }
-    if (quoteRight) {
-      quoteRight.classList.toggle("is-visible", !isDissolving && state.progress >= 0.58);
+    return -1;
+  }
+
+  function setActiveLyric(index) {
+    if (index === lyricsState.activeIndex) return;
+    lyricsState.activeIndex = index;
+
+    if (lyricsState.activeEl) {
+      const prev = lyricsState.activeEl;
+      prev.classList.remove("is-active");
+      prev.classList.add("is-leaving");
+      setTimeout(() => {
+        if (prev.parentNode) prev.parentNode.removeChild(prev);
+      }, 500);
+      lyricsState.activeEl = null;
+      lyricsState.words = [];
+    }
+
+    if (!lyricPanel || !lyricStage) return;
+    if (index < 0) {
+      lyricPanel.classList.remove("has-lyric");
+      return;
+    }
+
+    const text = LYRICS[index][2];
+    const parts = text.split(" ");
+    const weights = parts.map((w) => {
+      const letters = Math.max(1.3, w.replace(/[^a-zA-Z0-9']/g, "").length);
+      const pause = /[,?]$/.test(w) ? 1.8 : 0;
+      return letters + pause;
+    });
+    const total = weights.reduce((a, b) => a + b, 0);
+
+    const lineEl = document.createElement("p");
+    lineEl.className = "lyric-line";
+    const wordMeta = [];
+    let cursor = 0;
+
+    for (let i = 0; i < parts.length; i++) {
+      const span = document.createElement("span");
+      span.className = "lyric-word";
+      span.textContent = parts[i];
+      lineEl.appendChild(span);
+
+      const spanStart = cursor / total;
+      cursor += weights[i];
+      const spanEnd = cursor / total;
+      wordMeta.push({ el: span, start: spanStart, end: spanEnd });
+    }
+
+    lyricStage.appendChild(lineEl);
+    // Double rAF triggers clean fade-in transition on the freshly attached line
+    requestAnimationFrame(() => {
+      if (lyricsState.activeEl === lineEl) {
+        lineEl.classList.add("is-active");
+      }
+    });
+
+    lyricsState.activeEl = lineEl;
+    lyricsState.words = wordMeta;
+    lyricPanel.classList.add("has-lyric");
+  }
+
+  function updateKaraokeLyrics() {
+    const usingDefaultTrack = audio.mode === "file" && !audio.objectUrl && audio.el;
+    if (!usingDefaultTrack || (!audio.active && audio.el.currentTime <= 0.05)) {
+      setActiveLyric(-1);
+      return;
+    }
+
+    const t = audio.el.currentTime - LYRICS_OFFSET;
+    const idx = findLyricIndex(t);
+    setActiveLyric(idx);
+
+    if (idx < 0 || lyricsState.words.length === 0) return;
+    const [start, end] = LYRICS[idx];
+    // Complete highlight slightly before cut-off so final word fully glows before fading out
+    const lineProg = clamp01((t - start) / Math.max(0.25, (end - start) * 0.92));
+
+    for (let i = 0; i < lyricsState.words.length; i++) {
+      const w = lyricsState.words[i];
+      const wp = clamp01((lineProg - w.start) / Math.max(0.01, w.end - w.start));
+      w.el.style.setProperty("--p", `${Math.round(wp * 100)}%`);
+      w.el.classList.toggle("is-lit", wp > 0.08);
     }
   }
 
@@ -554,6 +760,26 @@
     if (nr > rgba[idx]) rgba[idx] = nr;
     if (ng > rgba[idx + 1]) rgba[idx + 1] = ng;
     if (nb > rgba[idx + 2]) rgba[idx + 2] = nb;
+  }
+
+  // Crisp integer pixel streak used for the dragged meteor tail and radiating firework trails
+  function drawPixelLine(x0, y0, x1, y1, r, g, b, alphaStart, alphaEnd, thick = false) {
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy))));
+    for (let s = 0; s <= steps; s++) {
+      const f = s / steps;
+      const px = x0 + dx * f;
+      const py = y0 + dy * f;
+      const a = alphaStart + (alphaEnd - alphaStart) * f;
+      if (a <= 0.04) continue;
+      putPixel(px, py, r, g, b, a);
+      if (thick && a > 0.35) {
+        const side = a * 0.52;
+        putPixel(px + 1, py, r, g, b, side);
+        putPixel(px, py + 1, r, g, b, side);
+      }
+    }
   }
 
   // Paint one shaded, dark-rimmed lotus petal into the local luminance scratch buffer
@@ -961,6 +1187,29 @@
     return { fx, fy };
   }
 
+  // Rotate and displace a pixel smoothly around a hand's own wrist anchor for organic pulling motion
+  function applyHandTransform(x, y, pivotX, pivotY, tx, ty, angleRad, weight) {
+    if (weight <= 0.0001) return [x, y];
+    const ang = angleRad * weight;
+    const dx = x - pivotX;
+    const dy = y - pivotY;
+    const cosA = Math.cos(ang);
+    const sinA = Math.sin(ang);
+    return [
+      pivotX + dx * cosA - dy * sinA + tx * weight,
+      pivotY + dx * sinA + dy * cosA + ty * weight,
+    ];
+  }
+
+  // Smooth asymmetric surge curve periodic over 2*PI (reaches hard, snaps back with heavy drag)
+  function pullWave(phase) {
+    return (
+      Math.sin(phase) * 0.72 +
+      Math.sin(phase * 2 - 0.55) * 0.24 +
+      Math.sin(phase * 3 - 1.1) * 0.08
+    );
+  }
+
   function renderHands(scene, tint, t, progress, dissolve, energy) {
     const [hr, hg, hb] = tint.hand;
     const {
@@ -978,14 +1227,65 @@
       fadeLeft,
       fadeRight,
     } = scene;
+    const w = scene.width;
     const h = scene.height;
     const ox = state.offsetX;
     const oy = state.offsetY;
-    const featherSides = state.viewW > scene.width + 12;
+    const isScene2 = scene.id === "offering";
+    const featherSides = state.viewW > w + 12;
 
-    const reachBreath =
-      Math.sin(t * 0.86) * 2.1 + smoothstep(0.74, 1.0, progress) * -2.6 - energy * 1.2;
-    const swayBreath = Math.sin(t * 0.56) * 0.95;
+    // Seamless infinite 6.2s periodic tug-of-war struggle ramped in smoothly as the hands materialize
+    const loopPhase = (t * Math.PI * 2) / 6.2;
+    const struggle = smoothstep(0.32, 0.94, progress) * (1 - dissolve);
+    const intensity = 1 + energy * 0.3;
+
+    // Causal pull choreography:
+    // - Clutching hand surges slightly up to latch on, then yanks sharply downward
+    // - Hero reaching arm stretches hard upward toward the bloom, shudders at peak strain,
+    //   and reacts ~0.35 rad later by being pulled back down toward the abyss
+    const clutchPull = pullWave(loopPhase - 1.35) * intensity;
+    const heroDrive = pullWave(loopPhase) * intensity;
+    const heroYanked = Math.max(0, clutchPull) * 8.5;
+    const heroStrain = smoothstep(0.45, 0.98, heroDrive) * (0.7 + energy * 0.9);
+    const heroTy = -heroDrive * 11.8 + heroYanked - smoothstep(0.7, 1.0, progress) * 2.5;
+    const heroTx =
+      Math.sin(loopPhase * 1 - 0.4) * 3.8 * intensity +
+      Math.sin(t * 21.5) * 0.85 * heroStrain +
+      state.smoothPtrX * 3.2;
+    const heroRot = Math.sin(loopPhase + 0.25) * 0.052 * intensity + state.smoothPtrX * 0.025;
+
+    // Right rival hand lunges eagerly up & inward whenever the hero hand gets dragged back
+    const rightLunge = pullWave(loopPhase - 2.35) * intensity;
+    const rightTx = -rightLunge * (isScene2 ? 12.5 : 10.5) + Math.sin(t * 16.2) * 0.4 * Math.max(0, rightLunge);
+    const rightTy = -rightLunge * (isScene2 ? 11.5 : 15.0);
+    const rightRot = -rightLunge * 0.088;
+
+    // Center-left clutching hand (Scene I) / left pointing rival hand (Scene II)
+    const clutchTx = isScene2
+      ? Math.sin(loopPhase - 3.6) * 10.5 * intensity
+      : -Math.sin(loopPhase - 1.1) * 4.2 + Math.max(0, clutchPull) * 3.4;
+    const clutchTy = isScene2
+      ? -pullWave(loopPhase - 3.6) * 10.5 * intensity
+      : clutchPull * 10.8 + Math.sin(t * 18.4) * 0.45 * Math.max(0, clutchPull);
+    const clutchRot = isScene2 ? pullWave(loopPhase - 3.6) * 0.08 : clutchPull * 0.068;
+
+    // Far-left lower hand clawing diagonally up-right toward the center struggle
+    const farLeftLunge = pullWave(loopPhase - 4.15) * intensity;
+    const farLeftTx = farLeftLunge * (isScene2 ? 6.5 : 11.5);
+    const farLeftTy = -farLeftLunge * (isScene2 ? 13.5 : 12.8);
+    const farLeftRot = farLeftLunge * 0.075;
+
+    // Lower-right hand scrambling up-left and pulling downward against the upper crowd
+    const lowRightLunge = pullWave(loopPhase - 0.85) * intensity;
+    const lowRightTx = -lowRightLunge * (isScene2 ? 8.2 : 7.2);
+    const lowRightTy = -lowRightLunge * (isScene2 ? 13.8 : 13.5);
+    const lowRightRot = -lowRightLunge * 0.072;
+
+    // Bottom-most hand surging upward from below in desperation
+    const bottomSurge = pullWave(loopPhase - 5.1) * intensity;
+    const bottomTx = Math.sin(loopPhase * 2 + 0.6) * 4.6 * intensity;
+    const bottomTy = -bottomSurge * 12.2;
+    const bottomRot = Math.sin(loopPhase - 0.5) * 0.058 * intensity;
 
     for (let i = 0; i < count; i++) {
       const delay = delays[i];
@@ -1026,20 +1326,99 @@
         if (dissolveT >= 1) continue;
       }
 
+      // Assign each hand using diagonal gaps on Scene I so no palm or fingertip splits mid-pull
+      const nx = baseX / w;
+      const nySrc = (baseY - (isScene2 ? 16 : 104)) / (h - (isScene2 ? 16 : 104));
+      let handId = layer;
+      if (!isScene2 && scene.id === "reaching") {
+        if (nySrc < 0.45 || (nySrc < 0.515 && nx > 0.395 + (nySrc - 0.45) * 0.85 && nx < 0.54)) {
+          handId = 4; // Hero central reaching arm & open palm
+        } else if (nx > 0.56 && nySrc < 0.72 && nySrc < 0.56 + (nx - 0.56) * 0.95) {
+          handId = 3; // Right middle rival hand
+        } else if (nySrc < 0.72 && nx >= 0.29 && nx <= 0.56 && nySrc < 0.54 + (nx - 0.24) * 1.15) {
+          handId = 2; // Center-left clutching hand wrapped over the wrist
+        } else if (nx < 0.41 && nySrc > 0.55) {
+          handId = 5; // Far-left angled climbing hand
+        } else if (nySrc < 0.74 + (nx - 0.38) * 0.82 && nx >= 0.44) {
+          handId = 1; // Lower-right rising hand (kept intact along dark diagonal gap)
+        } else {
+          handId = 0; // Bottom-center grasping hand
+        }
+      } else if (layer === 1 && baseX < w * 0.45) {
+        handId = 5;
+      }
+
+      const isHero = handId === 4;
+      let tx = 0;
+      let ty = 0;
+      let rot = 0;
+      let pivX = w * 0.5;
+      let pivY = h * 0.96;
+      let weight = struggle;
+      let microFinger = 0;
+
+      if (isHero) {
+        pivX = w * (isScene2 ? 0.5 : 0.46);
+        pivY = h * (isScene2 ? 0.88 : 0.64);
+        const reachWeight = smoothstep(h * (isScene2 ? 0.95 : 0.63), h * (isScene2 ? 0.38 : 0.25), baseY);
+        weight *= 0.22 + 0.88 * reachWeight;
+        tx = heroTx;
+        ty = heroTy;
+        rot = heroRot;
+        // Subtle individual fingertip clench-and-splay flicker while straining for the bloom
+        if (baseY < scene.handTipY + 58) {
+          const tipAmt = smoothstep(scene.handTipY + 58, scene.handTipY, baseY);
+          const fingerWave = Math.sin(t * 2.9 + (baseX - scene.handTipX) * 0.16);
+          microFinger = fingerWave * 2.4 * tipAmt * struggle * intensity;
+          ty += microFinger;
+          tx += Math.sin(t * 2.4 + s * 2.0) * (baseX - scene.handTipX) * 0.045 * tipAmt * struggle;
+        }
+      } else if (handId === 3) {
+        pivX = w * (isScene2 ? 0.96 : 0.82);
+        pivY = h * (isScene2 ? 0.68 : 0.78);
+        weight *= smoothstep(h * 0.86, h * 0.42, baseY) * 0.85 + 0.15;
+        tx = rightTx;
+        ty = rightTy;
+        rot = rightRot;
+      } else if (handId === 2) {
+        pivX = w * (isScene2 ? 0.04 : 0.41);
+        pivY = h * (isScene2 ? 0.68 : 0.74);
+        weight *= isScene2
+          ? smoothstep(w * 0.02, w * 0.26, baseX) * 0.8 + 0.2
+          : smoothstep(h * 0.82, h * 0.48, baseY) * 0.82 + 0.18;
+        tx = clutchTx;
+        ty = clutchTy;
+        rot = clutchRot;
+      } else if (handId === 5) {
+        pivX = w * (isScene2 ? 0.28 : 0.06);
+        pivY = h * 0.96;
+        weight *= smoothstep(h * 0.99, h * 0.6, baseY);
+        tx = farLeftTx;
+        ty = farLeftTy;
+        rot = farLeftRot;
+      } else if (handId === 1) {
+        pivX = w * 0.86;
+        pivY = h * 0.98;
+        weight *= smoothstep(h * 0.99, h * 0.64, baseY);
+        tx = lowRightTx;
+        ty = lowRightTy;
+        rot = lowRightRot;
+      } else {
+        pivX = w * (isScene2 ? 0.66 : 0.56);
+        pivY = h * 0.99;
+        weight *= smoothstep(h * 1.0, h * (isScene2 ? 0.62 : 0.74), baseY);
+        tx = isScene2 ? lowRightTx : bottomTx;
+        ty = isScene2 ? lowRightTy : bottomTy;
+        rot = isScene2 ? lowRightRot : bottomRot;
+      }
+
+      const [movedX, movedY] = applyHandTransform(baseX, baseY, pivX, pivY, tx, ty, rot, weight);
+      const liveX = movedX - baseX;
+      const liveY = movedY - baseY;
+
       let px = ox + baseX;
       let py = oy + baseY;
       let alpha = baseAlpha;
-
-      const heightFactor = smoothstep(h * 0.98, scene.handTipY, baseY);
-      const isHero = layer === 4;
-      const sidePhase = layer * 1.15;
-      const sideY = Math.sin(t * 0.68 + sidePhase) * 1.15 * heightFactor;
-      const sideX = Math.cos(t * 0.5 + sidePhase) * 0.65 * heightFactor;
-      const heroBlend = isHero ? smoothstep(h * 0.62, h * 0.36, baseY) : 0;
-      const heroY = reachBreath * heightFactor;
-      const heroX = swayBreath * heightFactor + state.smoothPtrX * 2.1 * heightFactor;
-      const liveY = sideY + (heroY - sideY) * heroBlend;
-      const liveX = sideX + (heroX - sideX) * heroBlend;
 
       if (rawLocal < 1) {
         const eased = easeOutCubic(rawLocal);
@@ -1064,7 +1443,7 @@
           alpha *= 0.92 + 0.08 * Math.sin(t * 1.7 + s * 41.0);
         } else if (isHero && baseY < scene.handTipY + 48) {
           const tipGlow = smoothstep(scene.handTipY + 48, scene.handTipY, baseY);
-          alpha = clamp01(alpha + tipGlow * (0.08 + energy * 0.1) * (0.6 + 0.4 * Math.sin(t * 1.8)));
+          alpha = clamp01(alpha + tipGlow * (0.1 + heroStrain * 0.14 + energy * 0.1));
         }
       }
 
@@ -1079,7 +1458,7 @@
     }
   }
 
-  function updateAndRenderAtmosphere(scene, tint, dt, t, resonance, energy) {
+  function updateAndRenderAtmosphere(scene, tint, dt, rawDt, t, resonance, energy) {
     const ox = state.offsetX;
     const oy = state.offsetY;
 
@@ -1150,22 +1529,298 @@
       }
     }
 
-    // 5. Interactive click/tap pixel sparks anywhere in the window
+    // 5. Held-cursor falling meteor streak + trailing firework sparks + release bursts
+    updateAndRenderMeteor(tint, rawDt, performance.now() * 0.001);
+  }
+
+  function clientToGrid(clientX, clientY) {
+    const rect = mainCanvas.getBoundingClientRect();
+    return {
+      x: ((clientX - rect.left) / Math.max(1, rect.width)) * state.viewW,
+      y: ((clientY - rect.top) / Math.max(1, rect.height)) * state.viewH,
+    };
+  }
+
+  function spawnTrailSpark(x, y, baseVx, baseVy, hot = false) {
+    if (state.sparks.length > 860) return;
+    const angle = Math.random() * Math.PI * 2;
+    const spread = hot ? 14 + Math.random() * 34 : 8 + Math.random() * 24;
+    state.sparks.push({
+      x: x + (Math.random() - 0.5) * 2.2,
+      y: y + (Math.random() - 0.5) * 2.2,
+      px: x,
+      py: y,
+      vx: -baseVx * (0.08 + Math.random() * 0.14) + Math.cos(angle) * spread,
+      vy: -baseVy * (0.08 + Math.random() * 0.14) + Math.sin(angle) * spread + 8,
+      age: 0,
+      life: 0.36 + Math.random() * 0.52,
+      gravity: 42 + Math.random() * 26,
+      drag: 0.955,
+      streak: hot ? 1.1 : 0.7,
+      core: hot && Math.random() > 0.35,
+      crackle: false,
+      twinklePhase: Math.random() * Math.PI * 2,
+      twinkleFreq: 18 + Math.random() * 14,
+      size: Math.random() > 0.8 ? 2 : 1,
+    });
+  }
+
+  function spawnMeteorExplosion(x, y, launchVx, launchVy, charge) {
+    const boost = 1 + clamp01(charge) * 0.38;
+    const inheritX = Math.max(-28, Math.min(28, launchVx * 0.12));
+    const inheritY = Math.max(-28, Math.min(28, launchVy * 0.12));
+
+    // Outer wide dramatic firework crown with long curved streaks
+    const outerCount = Math.round(78 * boost);
+    for (let i = 0; i < outerCount; i++) {
+      const a = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.14;
+      const spd = (88 + Math.random() * 108) * boost;
+      state.sparks.push({
+        x,
+        y,
+        px: x,
+        py: y,
+        vx: inheritX + Math.cos(a) * spd,
+        vy: inheritY + Math.sin(a) * spd - 16,
+        age: 0,
+        life: (1.15 + Math.random() * 0.72) * (0.95 + charge * 0.2),
+        gravity: 38 + Math.random() * 20,
+        drag: 0.968,
+        streak: 2.55,
+        core: i % 2 === 0,
+        crackle: i % 3 === 0,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleFreq: 16 + Math.random() * 16,
+        size: i % 3 === 0 ? 2 : 1,
+      });
+    }
+
+    // Inner dense luminous bloom ring
+    const innerCount = Math.round(48 * boost);
+    for (let i = 0; i < innerCount; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = (28 + Math.random() * 68) * boost;
+      state.sparks.push({
+        x,
+        y,
+        px: x,
+        py: y,
+        vx: inheritX * 0.5 + Math.cos(a) * spd,
+        vy: inheritY * 0.5 + Math.sin(a) * spd - 10,
+        age: 0,
+        life: 0.82 + Math.random() * 0.58,
+        gravity: 30 + Math.random() * 16,
+        drag: 0.956,
+        streak: 1.7,
+        core: Math.random() > 0.3,
+        crackle: false,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleFreq: 22 + Math.random() * 16,
+        size: Math.random() > 0.6 ? 2 : 1,
+      });
+    }
+
+    // Fast core star glint specks
+    for (let i = 0; i < 20; i++) {
+      const a = (Math.PI * 2 * i) / 20;
+      const spd = 14 + Math.random() * 24;
+      state.sparks.push({
+        x,
+        y,
+        px: x,
+        py: y,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        age: 0,
+        life: 0.38 + Math.random() * 0.26,
+        gravity: 10,
+        drag: 0.92,
+        streak: 1.15,
+        core: true,
+        crackle: false,
+        twinklePhase: i,
+        twinkleFreq: 30,
+        size: 2,
+      });
+    }
+
+    // Expanding dotted pixel shockwave rings
+    state.shockwaves.push({
+      x,
+      y,
+      age: 0,
+      life: 0.85,
+      maxRadius: 108 * boost,
+      dots: 72,
+      phase: Math.random() * Math.PI * 2,
+    });
+    state.shockwaves.push({
+      x,
+      y,
+      age: 0,
+      life: 0.6,
+      maxRadius: 66 * boost,
+      dots: 48,
+      phase: Math.random() * Math.PI * 2,
+    });
+
+    // Screen-blended atmospheric radial flash rendered on glowCanvas
+    state.blastFlashes.push({
+      x,
+      y,
+      age: 0,
+      life: 0.88,
+      radius: 176 * boost,
+      strength: 1.0,
+    });
+  }
+
+  function updateAndRenderMeteor(tint, dt, t) {
+    const m = state.meteor;
+    const stepDt = dt > 0 ? dt : 0;
+
+    if (m.active && stepDt > 0) {
+      m.charge = Math.min(1, m.charge + stepDt * 0.9);
+      m.trail.push({ x: m.x, y: m.y, age: 0 });
+      if (m.trail.length > 34) m.trail.shift();
+
+      // Continuous fuse sparks even when holding still
+      m.idleCarry += stepDt * (24 + m.charge * 18);
+      while (m.idleCarry >= 1) {
+        m.idleCarry -= 1;
+        spawnTrailSpark(m.x, m.y, m.vx, m.vy, Math.random() > 0.45);
+      }
+      m.vx *= Math.pow(0.08, stepDt);
+      m.vy *= Math.pow(0.08, stepDt);
+    }
+
+    // Age and draw tapered pixel meteor tail line
+    for (let i = m.trail.length - 1; i >= 0; i--) {
+      m.trail[i].age += stepDt;
+      if (m.trail[i].age >= 0.42) {
+        m.trail.splice(i, 1);
+      }
+    }
+    if (m.trail.length > 1) {
+      for (let i = 1; i < m.trail.length; i++) {
+        const p0 = m.trail[i - 1];
+        const p1 = m.trail[i];
+        const f0 = (1 - p0.age / 0.42) * (i / m.trail.length);
+        const f1 = (1 - p1.age / 0.42) * ((i + 1) / m.trail.length);
+        const col = f1 > 0.58 ? tint.core : tint.flower;
+        drawPixelLine(p0.x, p0.y, p1.x, p1.y, col[0], col[1], col[2], clamp01(f0), clamp01(f1), f1 > 0.68);
+      }
+    }
+
+    // Crisp pulsing star-cross meteor head while pointer is held down
+    if (m.active) {
+      const arm = Math.round(3 + m.charge * 3.2 + Math.sin(t * 28) * 0.8);
+      const [cr, cg, cb] = tint.core;
+      const [fr, fg, fb] = tint.flower;
+      putPixel(m.x, m.y, cr, cg, cb, 1);
+      for (let d = 1; d <= arm; d++) {
+        const a = 1 - d / (arm + 1.2);
+        putPixel(m.x + d, m.y, cr, cg, cb, a);
+        putPixel(m.x - d, m.y, cr, cg, cb, a);
+        putPixel(m.x, m.y + d, cr, cg, cb, a);
+        putPixel(m.x, m.y - d, cr, cg, cb, a);
+        if (d <= 2) {
+          putPixel(m.x + d, m.y + d, fr, fg, fb, a * 0.68);
+          putPixel(m.x - d, m.y - d, fr, fg, fb, a * 0.68);
+          putPixel(m.x + d, m.y - d, fr, fg, fb, a * 0.68);
+          putPixel(m.x - d, m.y + d, fr, fg, fb, a * 0.68);
+        }
+      }
+    }
+
+    // Expanding pixel shockwave rings on release explosion
+    for (let i = state.shockwaves.length - 1; i >= 0; i--) {
+      const sw = state.shockwaves[i];
+      sw.age += stepDt;
+      if (sw.age >= sw.life) {
+        state.shockwaves.splice(i, 1);
+        continue;
+      }
+      const ln = sw.age / sw.life;
+      const rad = sw.maxRadius * easeOutCubic(ln);
+      const alpha = (1 - ln) * (1 - ln) * 0.88;
+      const col = ln < 0.35 ? tint.core : tint.flower;
+      for (let k = 0; k < sw.dots; k++) {
+        if ((k + (sw.age * 30) | 0) % 5 === 0) continue;
+        const a = sw.phase + (Math.PI * 2 * k) / sw.dots;
+        putPixel(sw.x + Math.cos(a) * rad, sw.y + Math.sin(a) * rad, col[0], col[1], col[2], alpha);
+      }
+    }
+
+    // Trail sparks & bursting firework streaks with secondary crackle pops
+    const dragPow = stepDt * 60;
     for (let i = state.sparks.length - 1; i >= 0; i--) {
       const sp = state.sparks[i];
-      sp.age += dt;
+      sp.age += stepDt;
       if (sp.age >= sp.life) {
+        if (sp.crackle && state.sparks.length < 900) {
+          for (let c = 0; c < 4; c++) {
+            const ca = Math.random() * Math.PI * 2;
+            const cs = 16 + Math.random() * 32;
+            state.sparks.push({
+              x: sp.x,
+              y: sp.y,
+              px: sp.x,
+              py: sp.y,
+              vx: Math.cos(ca) * cs,
+              vy: Math.sin(ca) * cs,
+              age: 0,
+              life: 0.22 + Math.random() * 0.24,
+              gravity: 28,
+              drag: 0.93,
+              streak: 0.7,
+              core: true,
+              crackle: false,
+              twinklePhase: Math.random() * 6.28,
+              twinkleFreq: 34,
+              size: 1,
+            });
+          }
+        }
         state.sparks.splice(i, 1);
         continue;
       }
+      if (stepDt > 0) {
+        const factor = Math.pow(sp.drag, dragPow);
+        sp.px = sp.x - sp.vx * stepDt * sp.streak * 2.1;
+        sp.py = sp.y - sp.vy * stepDt * sp.streak * 2.1;
+        sp.x += sp.vx * stepDt;
+        sp.y += sp.vy * stepDt;
+        sp.vx *= factor;
+        sp.vy = sp.vy * factor + sp.gravity * stepDt;
+      }
       const ln = sp.age / sp.life;
-      sp.x += sp.vx * dt;
-      sp.y += sp.vy * dt;
-      sp.vy -= 4.5 * dt;
-      sp.vx *= 0.985;
-      const a = (1 - ln) * (0.65 + 0.35 * Math.sin(ln * 18));
-      putPixel(sp.x, sp.y, tint.flower[0], tint.flower[1], tint.flower[2], a);
+      const fade = ln < 0.7 ? 1 - ln * 0.55 : (1 - ln) / 0.3 * 0.62;
+      const twinkle = ln > 0.45 ? 0.38 + 0.62 * Math.abs(Math.sin(sp.age * sp.twinkleFreq + sp.twinklePhase)) : 1;
+      const a = clamp01(fade * twinkle);
+      const col = sp.core ? tint.core : tint.flower;
+      drawPixelLine(sp.px, sp.py, sp.x, sp.y, col[0], col[1], col[2], a * 0.14, a, sp.size === 2 && ln < 0.45);
+      if (sp.size === 2 && a > 0.4) {
+        putPixel(sp.x + 1, sp.y, col[0], col[1], col[2], a * 0.65);
+        putPixel(sp.x, sp.y + 1, col[0], col[1], col[2], a * 0.65);
+      }
     }
+
+    for (let i = state.blastFlashes.length - 1; i >= 0; i--) {
+      state.blastFlashes[i].age += stepDt;
+      if (state.blastFlashes[i].age >= state.blastFlashes[i].life) {
+        state.blastFlashes.splice(i, 1);
+      }
+    }
+  }
+
+  function releaseMeteor() {
+    const m = state.meteor;
+    if (!m.active) return;
+    m.active = false;
+    m.pointerId = null;
+    spawnMeteorExplosion(m.x, m.y, m.vx, m.vy, m.charge);
+    m.charge = 0;
   }
 
   function renderGlowBackdrop(scene, tint, bloom, resonance, energy) {
@@ -1184,24 +1839,33 @@
     grad.addColorStop(1, "rgba(0, 0, 0, 0)");
     glowCtx.fillStyle = grad;
     glowCtx.fillRect(0, 0, gw, gh);
-  }
 
-  function spawnClickSparks(clientX, clientY) {
-    const rect = mainCanvas.getBoundingClientRect();
-    const gx = ((clientX - rect.left) / Math.max(1, rect.width)) * state.viewW;
-    const gy = ((clientY - rect.top) / Math.max(1, rect.height)) * state.viewH;
+    // Warm moving glow underneath the dragged meteor head
+    if (state.meteor.active) {
+      const mx = state.meteor.x * sx;
+      const my = state.meteor.y * sy;
+      const mr = (34 + state.meteor.charge * 24) * sy;
+      const mg = glowCtx.createRadialGradient(mx, my, 1, mx, my, mr);
+      mg.addColorStop(0, tint.glow);
+      mg.addColorStop(1, "rgba(0, 0, 0, 0)");
+      glowCtx.fillStyle = mg;
+      glowCtx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+    }
 
-    for (let i = 0; i < 16; i++) {
-      const a = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
-      const spd = 8 + Math.random() * 18;
-      state.sparks.push({
-        x: gx,
-        y: gy,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd - 4,
-        age: 0,
-        life: 0.9 + Math.random() * 0.9,
-      });
+    // Bright blooming atmospheric flash during firework explosions
+    for (let i = 0; i < state.blastFlashes.length; i++) {
+      const fl = state.blastFlashes[i];
+      const ln = fl.age / fl.life;
+      const alpha = (1 - ln) * (1 - ln) * fl.strength;
+      const fx = fl.x * sx;
+      const fy = fl.y * sy;
+      const fr = fl.radius * (0.45 + 0.65 * easeOutCubic(ln)) * sy;
+      const fg = glowCtx.createRadialGradient(fx, fy, 1, fx, fy, fr);
+      fg.addColorStop(0, tint.glow.replace(/[\d.]+\)$/, `${(alpha * 0.95).toFixed(3)})`));
+      fg.addColorStop(0.45, tint.glow.replace(/[\d.]+\)$/, `${(alpha * 0.32).toFixed(3)})`));
+      fg.addColorStop(1, "rgba(0, 0, 0, 0)");
+      glowCtx.fillStyle = fg;
+      glowCtx.fillRect(fx - fr, fy - fr, fr * 2, fr * 2);
     }
   }
 
@@ -1550,6 +2214,7 @@
     state.smoothPtrY += ((state.pointerActive ? state.pointerY : 0) - state.smoothPtrY) * Math.min(1, rawDt * 3.5);
 
     const energy = sampleAudioEnergy(rawDt);
+    updateKaraokeLyrics();
 
     let dissolve = 0;
     if (dt > 0) {
@@ -1593,7 +2258,7 @@
       // Fast opaque pure-black fill across the entire full-viewport buffer
       rgba32.fill(0xff000000);
 
-      updateAndRenderAtmosphere(scene, tint, dt, state.worldTime, resonance, energy);
+      updateAndRenderAtmosphere(scene, tint, dt, rawDt, state.worldTime, resonance, energy);
       renderHands(scene, tint, state.worldTime, state.progress, dissolve, energy);
       const bloom = renderFlower(scene, tint, state.worldTime, resonance, energy);
 
@@ -1712,25 +2377,78 @@
     }
   });
 
-  stageEl.addEventListener("pointermove", (e) => {
+  window.addEventListener("pointermove", (e) => {
     state.pointerX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
     state.pointerY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
     state.pointerActive = true;
+
+    const m = state.meteor;
+    if (m.active && (m.pointerId === null || e.pointerId === m.pointerId)) {
+      const pos = clientToGrid(e.clientX, e.clientY);
+      const dx = pos.x - m.x;
+      const dy = pos.y - m.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0.4) {
+        m.vx = dx * 28;
+        m.vy = dy * 28;
+        m.trail.push({ x: pos.x, y: pos.y, age: 0 });
+        if (m.trail.length > 34) m.trail.shift();
+
+        // Scatter firework sparks cleanly along the full swept distance so fast drags stay lush
+        m.emitCarry += dist * 0.58;
+        const count = Math.min(18, Math.floor(m.emitCarry));
+        m.emitCarry -= count;
+        for (let i = 0; i < count; i++) {
+          const f = count > 1 ? i / count : 1;
+          spawnTrailSpark(m.x + dx * f, m.y + dy * f, m.vx, m.vy, i % 2 === 0);
+        }
+        m.x = pos.x;
+        m.y = pos.y;
+      }
+    }
     wakeHud();
   });
 
   stageEl.addEventListener("pointerleave", () => {
-    state.pointerActive = false;
+    if (!state.meteor.active) {
+      state.pointerActive = false;
+    }
   });
 
   stageEl.addEventListener("pointerdown", (e) => {
     if (audio.pendingAutoplay && !e.target.closest("#audioToggleBtn") && !e.target.closest(".song-btn")) {
       setAudioActive(true);
     }
-    if (e.target.closest(".hud-dock")) return;
-    spawnClickSparks(e.clientX, e.clientY);
+    if (e.button !== 0 || e.target.closest(".hud-dock")) return;
+    const pos = clientToGrid(e.clientX, e.clientY);
+    const m = state.meteor;
+    m.active = true;
+    m.pointerId = e.pointerId;
+    m.x = pos.x;
+    m.y = pos.y;
+    m.vx = 0;
+    m.vy = 0;
+    m.charge = 0.25;
+    m.emitCarry = 0;
+    m.idleCarry = 0;
+    m.trail = [{ x: pos.x, y: pos.y, age: 0 }];
+    for (let i = 0; i < 8; i++) {
+      spawnTrailSpark(pos.x, pos.y, 0, 0, true);
+    }
     wakeHud();
   });
+
+  window.addEventListener("pointerup", (e) => {
+    if (state.meteor.active && (state.meteor.pointerId === null || e.pointerId === state.meteor.pointerId)) {
+      const pos = clientToGrid(e.clientX, e.clientY);
+      state.meteor.x = pos.x;
+      state.meteor.y = pos.y;
+      releaseMeteor();
+    }
+  });
+
+  window.addEventListener("pointercancel", releaseMeteor);
+  window.addEventListener("blur", releaseMeteor);
 
   window.addEventListener("keydown", (e) => {
     if (audio.pendingAutoplay && e.key !== "m" && e.key !== "M") {
